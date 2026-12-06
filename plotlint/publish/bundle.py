@@ -51,7 +51,7 @@ def _extract_sample_excerpt(
     assembled: dict[str, Any] | None,
     spoiler_guard: dict[str, Any],
     status: str,
-    max_paragraphs: int = 6,
+    max_paragraphs: int = 12,
 ) -> tuple[str | None, list[str] | None]:
     if not assembled:
         return None, None
