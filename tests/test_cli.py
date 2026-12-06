@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 from plotlint.cli import main
@@ -13,7 +14,13 @@ ROOT = Path(__file__).resolve().parent.parent
 FIXTURE_WS = ROOT / "tests" / "fixtures" / "brass-lantern"
 FIXTURE_SERIES = FIXTURE_WS / "series" / "alder-bay-mysteries"
 FIXTURE_BOOK = FIXTURE_SERIES / "books" / "01-the-brass-lantern"
-PLOTLINT_BIN = ROOT / ".venv" / "bin" / "plotlint"
+_VENV_BIN = ROOT / ".venv" / "bin" / "plotlint"
+_SYS_BIN = Path(sys.executable).parent / "plotlint"
+PLOTLINT_BIN = (
+    _VENV_BIN
+    if _VENV_BIN.exists()
+    else (_SYS_BIN if _SYS_BIN.exists() else Path(shutil.which("plotlint") or "plotlint"))
+)
 
 
 def _copy_fixture_book(tmp_path: Path) -> Path:
