@@ -499,3 +499,9 @@ def test_sync_to_press_real_cli_if_present(tmp_path: Path):
     assert res["books"] == 1
     assert "Clara Vance" in res["import_output"]
     assert "PASS" in res["check_output"]
+
+    catalog_data = json.loads((site_dir / "content" / "catalog.json").read_text(encoding="utf-8"))
+    book0_artifacts = catalog_data["books"][0]["artifacts"]
+    assert book0_artifacts.get("sample_title")
+    assert isinstance(book0_artifacts.get("sample_excerpt"), list)
+    assert len(book0_artifacts["sample_excerpt"]) >= 1

@@ -58,7 +58,12 @@
             "properties": {
               "epub_path": {"type": ["string", "null"]},
               "txt_path": {"type": ["string", "null"]},
-              "print_pdf_path": {"type": ["string", "null"]}
+              "print_pdf_path": {"type": ["string", "null"]},
+              "sample_title": {"type": ["string", "null"]},
+              "sample_excerpt": {
+                "type": ["array", "null"],
+                "items": {"type": "string"}
+              }
             }
           },
           "spoiler_guard": {

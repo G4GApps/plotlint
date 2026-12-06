@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -44,6 +45,58 @@ def _clean_series(raw: dict[str, Any], fallback_slug: str) -> dict[str, str]:
     if blurb is not None and str(blurb).strip():
         out["blurb"] = str(blurb)
     return out
+
+
+def _extract_sample_excerpt(
+    assembled: dict[str, Any] | None,
+    spoiler_guard: dict[str, Any],
+    status: str,
+    max_paragraphs: int = 6,
+) -> tuple[str | None, list[str] | None]:
+    if not assembled:
+        return None, None
+    chapters = assembled.get("chapters") or []
+    if not chapters:
+        return None, None
+    ch = chapters[0]
+    ch_num = ch.get("number") or 1
+    ch_title = str(ch.get("title") or "").strip()
+    sample_title = f"Chapter {ch_num}" + (f" · {ch_title}" if ch_title else "")
+    scenes = ch.get("scenes") or []
+    if not scenes:
+        return None, None
+
+    guard_terms: list[str] = []
+    if status != "published":
+        if spoiler_guard.get("antagonist_name"):
+            guard_terms.append(str(spoiler_guard["antagonist_name"]))
+        for term in spoiler_guard.get("forbidden_terms") or []:
+            if term:
+                guard_terms.append(str(term))
+    term_patterns = [
+        re.compile(rf"(?<![\w]){re.escape(t)}(?![\w])", re.IGNORECASE)
+        for t in guard_terms
+        if t.strip()
+    ]
+
+    paragraphs: list[str] = []
+    for raw_blk in re.split(r"\n{2,}", str(scenes[0]).replace("\r\n", "\n").strip()):
+        blk = raw_blk.strip()
+        if not blk or re.match(r"^(?:\*\s*){3,}$|^-{3,}$|^#", blk):
+            continue
+        flat = re.sub(r"\s*\n\s*", " ", blk)
+        flat = re.sub(r"[*_`]", "", flat).strip()
+        if not flat:
+            continue
+        if any(rx.search(flat) for rx in term_patterns):
+            break
+        paragraphs.append(flat)
+        if len(paragraphs) >= max_paragraphs:
+            break
+
+    if not paragraphs:
+        return None, None
+    return sample_title, paragraphs
 
 
 def _build_spoiler_guard(plan: dict[str, Any], canon: dict[str, Any]) -> dict[str, Any]:
@@ -183,6 +236,12 @@ def export_bundle(
             artifacts_obj["epub_path"] = f"artifacts/{book_id}/{book_id}.epub"
             artifacts_obj["txt_path"] = f"artifacts/{book_id}/{book_id}.txt"
 
+        spoiler_guard = _build_spoiler_guard(plan, canon)
+        sample_title, sample_excerpt = _extract_sample_excerpt(assembled, spoiler_guard, status)
+        if sample_title and sample_excerpt:
+            artifacts_obj["sample_title"] = sample_title
+            artifacts_obj["sample_excerpt"] = sample_excerpt
+
         store_links = {
             str(k): str(v)
             for k, v in (book_meta.get("store_links") or {}).items()
@@ -201,7 +260,7 @@ def export_bundle(
             "chapter_count": chapter_count,
             "store_links": store_links,
             "artifacts": artifacts_obj,
-            "spoiler_guard": _build_spoiler_guard(plan, canon),
+            "spoiler_guard": spoiler_guard,
         }
         if book_meta.get("subtitle"):
             book_entry["subtitle"] = str(book_meta["subtitle"])
