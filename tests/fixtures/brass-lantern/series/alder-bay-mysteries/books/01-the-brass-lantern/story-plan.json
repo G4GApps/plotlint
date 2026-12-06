@@ -1,0 +1,451 @@
+{
+  "schema_version": 2,
+  "book_id": "01-the-brass-lantern",
+  "title": "The Brass Lantern",
+  "brief": {
+    "genre": {
+      "primary_genre": "Mystery > Cozy Whodunit",
+      "internal_arc": "Character Arc > Trust Restored",
+      "timespan": "Multi-week",
+      "setting_realism": "Grounded contemporary",
+      "prose_style": "Direct coastal",
+      "narrative_structure": "Three-act"
+    },
+    "pov": "First person, Nora Hale",
+    "protagonist_goals": {
+      "external_goal": "Prove Arthur Hollis was murdered and recover the missing harbor ledger before the council vote.",
+      "internal_need": "Stop treating Alder Bay as a temporary billet and commit to defending her neighbors."
+    },
+    "core_stakes": {
+      "external": ["Justice", "Injustice", "Corrupt authority"],
+      "internal": ["Community trust", "Isolation", "Suspicion"]
+    },
+    "premise_line": "Justice holds when ordinary neighbors refuse convenient silence."
+  },
+  "genre_expectations": {
+    "external": [
+      "focal_artifact",
+      "investigative_red_herrings",
+      "personal_stakes_escalation",
+      "clock",
+      "cozy_setting_checks"
+    ],
+    "internal": [
+      "ally_mirror",
+      "community_friction_subtext",
+      "hidden_loyalties",
+      "point_of_no_return",
+      "mixed_cost_resolution"
+    ]
+  },
+  "antagonist": {
+    "name": "Julian Mercer",
+    "token": "Mercer",
+    "on_page_by_scene": "S03",
+    "on_page_by_pct": 0.4,
+    "role": "killer"
+  },
+  "deaths_offpage": true,
+  "clock": {
+    "type": "Town council harbor lease vote",
+    "intro_scene": "S01",
+    "expires_scene": "S06",
+    "anchor": "Council meets Thursday at six to sign the breakwater lease."
+  },
+  "personal_stakes": {
+    "cost_of_delay_intro_scene": "S02",
+    "livelihood": ["S02", "S04"],
+    "relationship": ["S03", "S05"]
+  },
+  "acts": [
+    {
+      "id": "A1",
+      "name": "Act I — Setup",
+      "scenes_range": ["S01", "S02"],
+      "beats": {
+        "inciting": "Nora finds Arthur Hollis's engraved brass lantern locked inside the library drop box after curfew.",
+        "complication": "Harbor deputies call Arthur's death off the pier an accident while council clerk Clara's ledger goes missing.",
+        "turn": {
+          "type": "action",
+          "what": "Police seal Arthur's boathouse and announce the lease vote proceeds Thursday."
+        },
+        "dilemma": {
+          "type": "hard-choice",
+          "q": "Hand the lantern to indifferent county clerks or trace the engraved serial herself before Thursday?"
+        },
+        "climax": "Nora records the serial number and asks deputy Miles Grant for access to the pier manifest.",
+        "resolution": "Nora commits to investigating Arthur's final evening."
+      }
+    },
+    {
+      "id": "A2",
+      "name": "Act II — Escalation",
+      "scenes_range": ["S03", "S04"],
+      "beats": {
+        "inciting": "Councilman Julian Mercer demands Nora surrender any town records from Arthur's desk.",
+        "complication": "Boatwright Owen Reed admits altering a fuel receipt, pointing away from Mercer at first.",
+        "turn": {
+          "type": "revelation",
+          "what": "Nora matches the lantern serial to an unrecorded mortgage bearing Mercer's initials."
+        },
+        "dilemma": {
+          "type": "competing-goods",
+          "q": "Protect Owen's family workshop from ruin or expose the forged pier receipt publicly?"
+        },
+        "climax": "Nora secures the original receipt book with Owen's sworn statement.",
+        "resolution": "Suspicion locks squarely onto Julian Mercer."
+      }
+    },
+    {
+      "id": "A3",
+      "name": "Act III — Resolution",
+      "scenes_range": ["S05", "S06"],
+      "beats": {
+        "inciting": "Someone breaks the library reading-room latch looking for the lantern serial page.",
+        "complication": "Mercer tries to force the early lease vote while Miles arrives with county warrants delayed by fog.",
+        "turn": {
+          "type": "action",
+          "what": "Nora brings the matched lantern plate and manifest copies into the public hall."
+        },
+        "dilemma": {
+          "type": "hard-choice",
+          "q": "Wait behind locked doors for county backup or confront Mercer in front of the council quorum?"
+        },
+        "climax": "Nora lays the engraved plate beside the pier logbook, trapping Mercer in a lie about Arthur's last tide call.",
+        "resolution": "Mercer is arrested cleanly and Nora joins the library board permanently."
+      }
+    }
+  ],
+  "genre_milestones": [
+    {
+      "id": "focal_artifact",
+      "axis": "external",
+      "scene_id": "S01",
+      "anchor": "The engraved brass lantern with serial H-19."
+    },
+    {
+      "id": "clock",
+      "axis": "external",
+      "scene_ids": ["S01", "S06"],
+      "anchor": "Thursday 6:00 PM council lease vote."
+    },
+    {
+      "id": "personal_stakes_escalation",
+      "axis": "external",
+      "scene_id": "S02",
+      "anchor": "Mercer's ally threatens the library's winter heating grant."
+    },
+    {
+      "id": "investigative_red_herrings",
+      "axis": "external",
+      "scene_id": "S04",
+      "anchor": "Owen Reed's altered fuel receipt."
+    },
+    {
+      "id": "cozy_setting_checks",
+      "axis": "external",
+      "scene_id": "S06",
+      "anchor": "Public unmasking in the town hall without graphic violence."
+    },
+    {
+      "id": "point_of_no_return",
+      "axis": "internal",
+      "scene_id": "S04",
+      "anchor": "Nora signs her own name onto the formal audit complaint."
+    },
+    {
+      "id": "ally_mirror",
+      "axis": "internal",
+      "scene_id": "S03",
+      "anchor": "Retired archivist Helen Brooks warns Nora what silence costs small towns."
+    },
+    {
+      "id": "mixed_cost_resolution",
+      "axis": "internal",
+      "scene_id": "S06",
+      "anchor": "Arthur is gone, though his boathouse endowment survives."
+    }
+  ],
+  "clues": [
+    {
+      "id": "CL-LANTERN",
+      "kind": "technical",
+      "intro_scene": "S01",
+      "pays_scene": "S06",
+      "anchor": "Engraved brass lantern plate H-19 matches customs bond.",
+      "delivery": {"S01": "physical", "S06": "public_reveal"}
+    },
+    {
+      "id": "CL-INK",
+      "kind": "human",
+      "intro_scene": "S02",
+      "pays_scene": "S05",
+      "anchor": "Green ledger ink stain on Arthur's cuff matches council seal stamp.",
+      "delivery": {"S02": "observation"}
+    },
+    {
+      "id": "CL-FUEL",
+      "kind": "herring",
+      "intro_scene": "S03",
+      "pays_scene": "S04",
+      "anchor": "Fuel dock slip initially points to Owen Reed.",
+      "delivery": {"S03": "paper"}
+    },
+    {
+      "id": "CL-TIDE",
+      "kind": "setup",
+      "intro_scene": "S02",
+      "pays_scene": "S06",
+      "anchor": "Neap tide table proves Mercer lied about reaching East Pier at nine.",
+      "delivery": {"S02": "document"}
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "slug": "morning-alarm",
+      "title": "The Drop Box Lantern",
+      "act": "A1",
+      "pov": "Nora Hale",
+      "location": "Alder Bay Public Library",
+      "day": "Day 1",
+      "time": "07:30",
+      "duration": "30m",
+      "avatars": ["Nora Hale", "Miles Grant"],
+      "mentioned_only": ["Arthur Hollis"],
+      "event": "Nora unlocks the library drop box, finds Arthur Hollis's brass lantern, and learns Arthur was found dead off the outer pier before dawn.",
+      "ext": ["+", "-"],
+      "int": ["+", "-"],
+      "beats": {
+        "inciting": "Nora lifts the lid of the oak book drop and finds a warm brass lantern wrapped in oiled cloth.",
+        "complication": "Miles Grant arrives at the steps with word that harbor master Arthur Hollis washed up beneath East Pier.",
+        "turn": {
+          "type": "revelation",
+          "what": "Miles confirms the Thursday six o'clock council lease vote still stands despite Arthur's death."
+        },
+        "dilemma": {
+          "type": "hard-choice",
+          "q": "Keep quiet about the drop-box lantern until county clerks review it, or log the serial plate now?"
+        },
+        "climax": "Nora transcribes serial H-19 into her reference pad before handing the receipt tag to Miles.",
+        "resolution": "She heads toward the wharf before the morning tide wipes the slip clean."
+      },
+      "clues_in": [],
+      "clues_out": ["CL-LANTERN"],
+      "threads": [
+        {"key": "case", "beat": "Discover H-19 lantern and Arthur's death."},
+        {"key": "town", "beat": "Council lease vote set for Thursday at six."}
+      ],
+      "rules": ["no_onpage_murder"],
+      "status": "drafted"
+    },
+    {
+      "id": "S02",
+      "slug": "harbor-manifest",
+      "title": "The Harbor Manifest",
+      "act": "A1",
+      "pov": "Nora Hale",
+      "location": "Harbor Master Office",
+      "day": "Day 1",
+      "time": "10:15",
+      "duration": "45m",
+      "avatars": ["Nora Hale", "Julian Mercer", "Miles Grant"],
+      "mentioned_only": ["Arthur Hollis"],
+      "event": "Julian Mercer pressures the clerk to clear Arthur's desk while Nora spots green stamp ink and the pocket tide chart.",
+      "ext": ["-", "--"],
+      "int": ["-", "--"],
+      "beats": {
+        "inciting": "Julian Mercer walks into the harbor office demanding the seal box before inventory begins.",
+        "complication": "Mercer warns that an audit delay could freeze the library's winter coal stipend.",
+        "turn": {
+          "type": "revelation",
+          "what": "Nora spots green council stamp ink on Arthur's spare cuff beside the pinned neap tide chart."
+        },
+        "dilemma": {
+          "type": "hard-choice",
+          "q": "Yield the desk binder to Mercer or copy the tide table under his eyes?"
+        },
+        "climax": "Nora photographs the tide table page and pocket ledger index while Mercer argues with Miles.",
+        "resolution": "The library heating grant is threatened, making the murder personal."
+      },
+      "clues_in": [],
+      "clues_out": ["CL-INK", "CL-TIDE"],
+      "threads": [
+        {"key": "case", "beat": "Spot green stamp ink and tide chart."},
+        {"key": "personal", "beat": "Mercer threatens the winter library stipend."}
+      ],
+      "rules": [],
+      "status": "drafted"
+    },
+    {
+      "id": "S03",
+      "slug": "archivist-tea",
+      "title": "Tea with Helen",
+      "act": "A2",
+      "pov": "Nora Hale",
+      "location": "Brooks Cottage",
+      "day": "Day 2",
+      "time": "13:00",
+      "duration": "40m",
+      "avatars": ["Nora Hale", "Helen Brooks"],
+      "mentioned_only": ["Owen Reed", "Julian Mercer"],
+      "event": "Retired archivist Helen Brooks recalls the 1998 bond registry and shows Nora a torn fuel slip pointing at Owen Reed.",
+      "ext": ["--", "-"],
+      "int": ["--", "-"],
+      "beats": {
+        "inciting": "Helen sets two chipped mugs beside the parish bond box from 1998.",
+        "complication": "Inside the folder lies a grease-stained fuel docket bearing Owen Reed's boat number.",
+        "turn": {
+          "type": "revelation",
+          "what": "Helen points out that Arthur never trusted anyone with bond numbers unless someone owed him a debt."
+        },
+        "dilemma": {
+          "type": "competing-goods",
+          "q": "Protect Owen's reputation silently or pull the full bond register for public scrutiny?"
+        },
+        "climax": "Nora asks Helen to authenticate the 1998 registry stamps against modern fuel receipts.",
+        "resolution": "Nora resolves to question Owen directly rather than guard quiet rumors."
+      },
+      "clues_in": ["CL-LANTERN"],
+      "clues_out": ["CL-FUEL"],
+      "threads": [
+        {"key": "case", "beat": "Surface fuel docket herring."},
+        {"key": "personal", "beat": "Helen urges Nora to choose belonging over caution."}
+      ],
+      "rules": [],
+      "status": "drafted"
+    },
+    {
+      "id": "S04",
+      "slug": "boatyard-ledger",
+      "title": "The Boatyard Receipt",
+      "act": "A2",
+      "pov": "Nora Hale",
+      "location": "Reed Boatyard",
+      "day": "Day 2",
+      "time": "16:30",
+      "duration": "45m",
+      "avatars": ["Nora Hale", "Owen Reed"],
+      "mentioned_only": ["Julian Mercer", "Arthur Hollis"],
+      "event": "Owen confesses he backdated a harmless pump ticket, clearing himself and uncovering Mercer's concealed dock mortgage.",
+      "ext": ["-", "+"],
+      "int": ["-", "+"],
+      "beats": {
+        "inciting": "Owen blocks the slipway doorway holding a stained receipt book.",
+        "complication": "He admits altering the diesel total to hide an overdue pump bill, not a midnight trip.",
+        "turn": {
+          "type": "revelation",
+          "what": "Owen produces Arthur's carbon stub showing Mercer mortgaged the outer breakwater berth."
+        },
+        "dilemma": {
+          "type": "hard-choice",
+          "q": "Keep Owen off the police statement or co-sign the formal audit filing?"
+        },
+        "climax": "Nora signs her own name onto the sworn manifest supplement alongside Owen.",
+        "resolution": "The red herring clears and Nora passes the point of no return."
+      },
+      "clues_in": ["CL-FUEL"],
+      "clues_out": [],
+      "threads": [
+        {"key": "case", "beat": "Clear Owen and tie H-19 bond to Mercer."},
+        {"key": "town", "beat": "Council breakwater mortgage exposed."}
+      ],
+      "rules": [],
+      "status": "drafted"
+    },
+    {
+      "id": "S05",
+      "slug": "forced-latch",
+      "title": "The Forced Latch",
+      "act": "A3",
+      "pov": "Nora Hale",
+      "location": "Alder Bay Public Library",
+      "day": "Day 3",
+      "time": "08:00",
+      "duration": "30m",
+      "avatars": ["Nora Hale", "Miles Grant"],
+      "mentioned_only": ["Julian Mercer"],
+      "event": "Someone pries the reading-room cabinet open leaving green seal ink on the brass sill while storm fog delays county backup.",
+      "ext": ["+", "-"],
+      "int": ["+", "-"],
+      "beats": {
+        "inciting": "Nora discovers wood splinters beneath the reading-room ledger cabinet.",
+        "complication": "Smudged green seal ink stains the inner sill — matching Arthur's spare cuff from Day 1.",
+        "turn": {
+          "type": "action",
+          "what": "Miles radios that coastal fog keeps the county prosecutor's launch anchored until seven."
+        },
+        "dilemma": {
+          "type": "hard-choice",
+          "q": "Lock the library until county officers land or carry the carbon proofs to the five o'clock quorum?"
+        },
+        "climax": "Nora packs the green-stained blotter and manifest copies into her canvas satchel.",
+        "resolution": "She walks up the hill toward Town Hall ahead of the vote."
+      },
+      "clues_in": ["CL-INK"],
+      "clues_out": [],
+      "threads": [
+        {"key": "case", "beat": "Match green ink smudge at break-in."},
+        {"key": "personal", "beat": "Nora refuses to lock the doors and hide."}
+      ],
+      "rules": [],
+      "status": "drafted"
+    },
+    {
+      "id": "S06",
+      "slug": "harbor-bell",
+      "title": "The Council Quorum",
+      "act": "A3",
+      "pov": "Nora Hale",
+      "location": "Alder Bay Town Hall",
+      "day": "Day 3",
+      "time": "17:45",
+      "duration": "45m",
+      "avatars": ["Nora Hale", "Julian Mercer", "Miles Grant", "Helen Brooks"],
+      "mentioned_only": ["Arthur Hollis"],
+      "event": "Nora refutes Mercer's alibi with the neap tide table and lantern plate H-19 before the six o'clock gavel falls.",
+      "ext": ["-", "++"],
+      "int": ["-", "+"],
+      "beats": {
+        "inciting": "Mercer calls the early breakwater lease vote ten minutes before the public clock expires.",
+        "complication": "Counsel waves off Owen's carbon copy as unverified paperwork.",
+        "turn": {
+          "type": "revelation",
+          "what": "Nora reads Mercer's nine o'clock dock statement beside the neap tide chart and lantern plate H-19."
+        },
+        "dilemma": {
+          "type": "hard-choice",
+          "q": "Press the alibi contradiction publicly now or yield the floor to avoid slander?"
+        },
+        "climax": "Mercer grabs for the plate in front of four councilors, betraying his familiarity with Arthur's locked cabin.",
+        "resolution": "Miles places Mercer under arrest before six o'clock and Helen nominates Nora to the permanent board."
+      },
+      "clues_in": ["CL-LANTERN", "CL-TIDE"],
+      "clues_out": [],
+      "threads": [
+        {"key": "case", "beat": "Unmask Mercer cleanly before deadline."},
+        {"key": "town", "beat": "Lease vote halted; trust restored."},
+        {"key": "personal", "beat": "Nora accepts permanent seat in Alder Bay."}
+      ],
+      "rules": [],
+      "status": "drafted"
+    }
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Drop Box",
+      "scenes": ["S01", "S02"]
+    },
+    {
+      "number": 2,
+      "title": "Old Bonds",
+      "scenes": ["S03", "S04"]
+    },
+    {
+      "number": 3,
+      "title": "The Six O'Clock Vote",
+      "scenes": ["S05", "S06"]
+    }
+  ]
+}

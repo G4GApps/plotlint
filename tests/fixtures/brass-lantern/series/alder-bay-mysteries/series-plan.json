@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "series_id": "alder-bay-mysteries",
+  "title": "Alder Bay Mysteries",
+  "brief": {
+    "premise_line": "Justice holds when ordinary neighbors refuse convenient silence.",
+    "core_stakes": ["Justice", "Community Trust"],
+    "premise": "A coastal librarian traces old ledger secrets when modern greed turns lethal."
+  },
+  "ensemble_arcs": [
+    {
+      "character": "Nora Hale",
+      "start_state": "guarded newcomer",
+      "end_state": "anchored civic sleuth",
+      "milestones": {"01-the-brass-lantern": "Steps forward to defend Arthur's estate."}
+    }
+  ],
+  "series_threads": [
+    {
+      "key": "harbor_trust",
+      "label": "Harbor Trust Audit",
+      "intro_book": "01-the-brass-lantern",
+      "payoff_book": "01-the-brass-lantern",
+      "status": "resolved"
+    }
+  ],
+  "books": [
+    {
+      "book_id": "01-the-brass-lantern",
+      "number": 1,
+      "title": "The Brass Lantern",
+      "ext_shift": "- -> +",
+      "int_shift": "- -> +",
+      "status": "drafting"
+    }
+  ]
+}

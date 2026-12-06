@@ -1,0 +1,13 @@
+{
+  "book_id": "01-the-brass-lantern",
+  "series_slug": "alder-bay-mysteries",
+  "number": 1,
+  "title": "The Brass Lantern",
+  "subtitle": "Alder Bay Mysteries, Book 1",
+  "status": "ready",
+  "blurb": "When harbor master Arthur Hollis vanishes before the town ledger vote, librarian Nora Hale follows an engraved brass lantern to uncover the truth.",
+  "cover_path": null,
+  "store_links": {
+    "amazon": "https://example.invalid/books/brass-lantern"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "required_beats": {
+    "S01": ["H-19", "East Pier"],
+    "S06": ["neap tide", "Mercer"]
+  },
+  "embargo": [
+    {
+      "secret": "Mercer forged the breakwater mortgage",
+      "term": "forged mortgage",
+      "reveal_scene": "S04"
+    }
+  ],
+  "continuity": {
+    "contradiction_patterns": []
+  },
+  "approved_names": {
+    "cast": ["Nora Hale", "Miles Grant", "Julian Mercer", "Helen Brooks", "Owen Reed", "Arthur Hollis"],
+    "places_brands": ["Alder Bay", "East Pier", "Brooks Cottage", "Reed Boatyard", "Town Hall"],
+    "whitelist": ["H-19", "Thursday", "Neap"]
+  },
+  "character_tokens": {
+    "Nora Hale": ["Nora"],
+    "Miles Grant": ["Miles"],
+    "Julian Mercer": ["Mercer"],
+    "Helen Brooks": ["Helen"],
+    "Owen Reed": ["Owen"],
+    "Arthur Hollis": ["Arthur"]
+  },
+  "knowledge_gates": {
+    "Nora Hale": {
+      "Mercer forged the mortgage": "S04",
+      "Mercer stole the reading-room cabinet notes": "S05"
+    }
+  },
+  "document_contents": {
+    "tide_chart": {
+      "must_contain": "low water 20:42",
+      "scenes": ["S02", "S06"]
+    }
+  },
+  "subplot_threads": {
+    "case": {"label": "Arthur Hollis Investigation", "order": 1},
+    "town": {"label": "Harbor Lease Vote", "order": 2},
+    "personal": {"label": "Nora Belonging in Alder Bay", "order": 3}
+  },
+  "subplot_beats": {
+    "S01": ["case", "town"],
+    "S02": ["case", "personal"],
+    "S03": ["case", "personal"],
+    "S04": ["case", "town"],
+    "S05": ["case", "personal"],
+    "S06": ["case", "town", "personal"]
+  },
+  "scope": {
+    "scene_separator": "* * *",
+    "backlog": []
+  }
+}

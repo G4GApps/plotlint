@@ -1,0 +1,105 @@
+{
+  "slug": "thriller",
+  "name": "Thriller",
+  "antagonist_label": "adversary",
+  "antagonist_gate": true,
+  "antagonist_on_page_by_pct_default": 0.25,
+  "antagonist_on_page_by_default": 3,
+  "antagonist_rule": "early_threat_showcase",
+  "clock_required": true,
+  "clue_kinds": ["technical", "human", "herring", "setup"],
+  "deaths_expected": "onpage-allowed",
+  "internal_arc_end": "+",
+  "threads_gate": "full",
+  "braid_min_chapter_ratio": 0.7,
+  "numbered_registry": false,
+  "plan_skeleton": {
+    "schema_version": 2,
+    "brief": {
+      "genre": {
+        "primary_genre": "Thriller > Investigative Suspense",
+        "internal_arc": "Character Arc > Trust Restored",
+        "timespan": "Single week",
+        "setting_realism": "Grounded contemporary",
+        "prose_style": "",
+        "narrative_structure": "Three-act"
+      },
+      "pov": "",
+      "protagonist_goals": {
+        "external_goal": "",
+        "internal_need": ""
+      },
+      "core_stakes": {
+        "external": ["Life", "Death", "Capture or total ruin"],
+        "internal": ["Resolve", "Fear", "Surrender"]
+      },
+      "premise_line": ""
+    },
+    "genre_expectations": {
+      "external": [
+        "focal_artifact",
+        "clock",
+        "early_threat_showcase",
+        "personal_stakes_escalation",
+        "endgame_entrapment"
+      ],
+      "internal": [
+        "ally_mirror",
+        "point_of_no_return",
+        "sacrifice_for_the_innocent"
+      ]
+    },
+    "antagonist": {
+      "name": "",
+      "token": "",
+      "on_page_by_scene": "S03",
+      "on_page_by_pct": 0.25,
+      "role": "adversary"
+    },
+    "deaths_offpage": false,
+    "clock": {},
+    "personal_stakes": {},
+    "acts": [
+      {
+        "id": "A1",
+        "name": "Act I — Setup",
+        "beats": {
+          "inciting": "",
+          "complication": "",
+          "turn": {"type": "action", "what": ""},
+          "dilemma": {"type": "hard-choice", "q": ""},
+          "climax": "",
+          "resolution": ""
+        }
+      },
+      {
+        "id": "A2",
+        "name": "Act II — Escalation",
+        "beats": {
+          "inciting": "",
+          "complication": "",
+          "turn": {"type": "revelation", "what": ""},
+          "dilemma": {"type": "competing-goods", "q": ""},
+          "climax": "",
+          "resolution": ""
+        }
+      },
+      {
+        "id": "A3",
+        "name": "Act III — Resolution",
+        "beats": {
+          "inciting": "",
+          "complication": "",
+          "turn": {"type": "action", "what": ""},
+          "dilemma": {"type": "hard-choice", "q": ""},
+          "climax": "",
+          "resolution": ""
+        }
+      }
+    ],
+    "genre_milestones": [],
+    "clues": [],
+    "scenes": [],
+    "chapters": []
+  }
+}

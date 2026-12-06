@@ -1,0 +1,14 @@
+{
+  "name": "en-us",
+  "description": "American English market prose pack catching common UK phrasing slips in US-set narration and dialogue.",
+  "britishisms": [
+    "\\b(?:bell|phone|alarm|buzzer|doorbell|kettle|door)\\b(?:(?!\\band\\b)[^.!?]){0,20}?\\bwent\\b(?!\\s+(?:to|through|up|down|out|in|on|over|back|away|wherever|off))",
+    "\\bdoor\\b\\s+(?:just\\s+|then\\s+|again\\s+)?went\\b(?!\\s+(?:to|through|up|down|out|in|on|over|back|away|wherever|off))",
+    "\\bfortnights?\\b",
+    "\\b(?:went|go|gone|goes|going) (?:the|his|her|their) bail\\b",
+    "\\bbe obliged\\b",
+    "\\bthat will do me\\b",
+    "\\bhad it (?:at \\w+ )?off the\\b",
+    "\\bstraight ?away\\b|\\bqueue\\b|\\bwhilst\\b|\\bamongst\\b|\\bproper(?:ly)? (?:poorly|chuffed)\\b|\\bfancy that\\b|\\brang (?:me|us|him|her|the shop) up\\b"
+  ]
+}

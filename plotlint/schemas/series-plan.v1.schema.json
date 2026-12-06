@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plotlint.com/schemas/series-plan.v1.schema.json",
+  "title": "PlotLint Series Plan v1",
+  "description": "Series-level macro Story Plan tracking cross-book scene beat arc, ensemble arcs, and continuity threads.",
+  "type": "object",
+  "required": ["schema_version", "series_id", "title", "brief", "books"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "series_id": {"type": "string"},
+    "title": {"type": "string"},
+    "brief": {
+      "type": "object",
+      "required": ["premise_line", "core_stakes"],
+      "properties": {
+        "premise_line": {"type": "string"},
+        "core_stakes": {"type": "array", "items": {"type": "string"}},
+        "premise": {"type": "string"}
+      }
+    },
+    "ensemble_arcs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["character", "start_state", "end_state"],
+        "properties": {
+          "character": {"type": "string"},
+          "start_state": {"type": "string"},
+          "end_state": {"type": "string"},
+          "milestones": {
+            "type": "object",
+            "additionalProperties": {"type": "string"}
+          }
+        }
+      }
+    },
+    "series_threads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "label", "intro_book"],
+        "properties": {
+          "key": {"type": "string"},
+          "label": {"type": "string"},
+          "intro_book": {"type": "string"},
+          "payoff_book": {"type": "string"},
+          "status": {"type": "string", "enum": ["open", "active", "resolved"]}
+        }
+      }
+    },
+    "books": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["book_id", "number", "title"],
+        "properties": {
+          "book_id": {"type": "string"},
+          "number": {"type": "integer", "minimum": 1},
+          "title": {"type": "string"},
+          "ext_shift": {"type": "string"},
+          "int_shift": {"type": "string"},
+          "status": {"type": "string"}
+        }
+      }
+    }
+  }
+}

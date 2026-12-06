@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plotlint.com/schemas/author-bundle.v1.schema.json",
+  "title": "PlotLint Author Bundle v1",
+  "description": "One-way interchange contract exported by PlotLint (Part 1) and ingested by PlotLint Press (Part 2).",
+  "type": "object",
+  "required": ["schema_version", "exported_at", "author", "series", "books"],
+  "properties": {
+    "schema_version": {"const": "author-bundle/v1"},
+    "exported_at": {"type": "string"},
+    "author": {
+      "type": "object",
+      "required": ["name", "slug"],
+      "properties": {
+        "name": {"type": "string"},
+        "slug": {"type": "string"},
+        "tagline": {"type": "string"},
+        "bio": {"type": "string"},
+        "website": {"type": "string"}
+      }
+    },
+    "series": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "title", "genre_pack"],
+        "properties": {
+          "slug": {"type": "string"},
+          "title": {"type": "string"},
+          "genre_pack": {"type": "string"},
+          "blurb": {"type": "string"}
+        }
+      }
+    },
+    "books": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["book_id", "series_slug", "number", "title", "status"],
+        "properties": {
+          "book_id": {"type": "string"},
+          "series_slug": {"type": "string"},
+          "number": {"type": "integer", "minimum": 1},
+          "title": {"type": "string"},
+          "subtitle": {"type": "string"},
+          "status": {"type": "string", "enum": ["planned", "drafting", "ready", "published"]},
+          "blurb": {"type": "string"},
+          "cover_path": {"type": ["string", "null"]},
+          "word_count": {"type": "integer", "minimum": 0},
+          "scene_count": {"type": "integer", "minimum": 0},
+          "chapter_count": {"type": "integer", "minimum": 0},
+          "store_links": {
+            "type": "object",
+            "additionalProperties": {"type": "string"}
+          },
+          "artifacts": {
+            "type": "object",
+            "properties": {
+              "epub_path": {"type": ["string", "null"]},
+              "txt_path": {"type": ["string", "null"]},
+              "print_pdf_path": {"type": ["string", "null"]}
+            }
+          },
+          "spoiler_guard": {
+            "type": "object",
+            "properties": {
+              "antagonist_name": {"type": "string"},
+              "forbidden_terms": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "blog_posts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "title", "body_markdown"],
+        "properties": {
+          "slug": {"type": "string"},
+          "title": {"type": "string"},
+          "book_id": {"type": "string"},
+          "date": {"type": "string"},
+          "body_markdown": {"type": "string"}
+        }
+      }
+    }
+  }
+}

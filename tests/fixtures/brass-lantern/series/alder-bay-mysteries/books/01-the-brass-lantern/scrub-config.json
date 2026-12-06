@@ -1,0 +1,16 @@
+{
+  "style_packs": ["universal", "en-us", "plain-spoken"],
+  "approved_literals": [],
+  "stop_ngram_names": ["nora", "miles", "mercer", "helen", "owen", "arthur", "alder", "bay"],
+  "epigram_ok": [],
+  "pet_phrase_ok": [],
+  "self_echo_ok": [],
+  "long_echo_ok": [],
+  "plain_speech_ok": [],
+  "personify_watch_ok": [],
+  "flat_rhythm_ok": [],
+  "question_tag_ok": [],
+  "run_on_ok": [],
+  "banned_names": [],
+  "ruling_watch": []
+}

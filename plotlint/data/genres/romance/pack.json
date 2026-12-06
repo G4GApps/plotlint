@@ -1,0 +1,104 @@
+{
+  "slug": "romance",
+  "name": "Romance",
+  "antagonist_label": "barrier",
+  "antagonist_gate": true,
+  "antagonist_on_page_by_pct_default": 0.2,
+  "antagonist_on_page_by_default": 2,
+  "antagonist_rule": "love_interest_on_page_early",
+  "clock_required": false,
+  "clue_kinds": ["setup", "human"],
+  "deaths_expected": "none",
+  "internal_arc_end": "+",
+  "threads_gate": "minimal",
+  "braid_min_chapter_ratio": 0.5,
+  "numbered_registry": false,
+  "plan_skeleton": {
+    "schema_version": 2,
+    "brief": {
+      "genre": {
+        "primary_genre": "Romance > Contemporary",
+        "internal_arc": "Character Arc > Maturing",
+        "timespan": "Single season",
+        "setting_realism": "Grounded contemporary",
+        "prose_style": "",
+        "narrative_structure": "Three-act"
+      },
+      "pov": "",
+      "protagonist_goals": {
+        "external_goal": "",
+        "internal_need": ""
+      },
+      "core_stakes": {
+        "external": ["Love", "Distance", "Emotional withdrawal"],
+        "internal": ["Vulnerability", "Armor", "Isolation"]
+      },
+      "premise_line": ""
+    },
+    "genre_expectations": {
+      "external": [
+        "meet_cute",
+        "central_obstacle",
+        "breakup_all_is_lost",
+        "public_declaration"
+      ],
+      "internal": [
+        "emotional_armor_cracks",
+        "point_of_no_return",
+        "grand_sacrifice"
+      ]
+    },
+    "antagonist": {
+      "name": "",
+      "token": "",
+      "on_page_by_scene": "S02",
+      "on_page_by_pct": 0.2,
+      "role": "barrier"
+    },
+    "deaths_offpage": false,
+    "clock": {},
+    "personal_stakes": {},
+    "acts": [
+      {
+        "id": "A1",
+        "name": "Act I — Setup",
+        "beats": {
+          "inciting": "",
+          "complication": "",
+          "turn": {"type": "action", "what": ""},
+          "dilemma": {"type": "hard-choice", "q": ""},
+          "climax": "",
+          "resolution": ""
+        }
+      },
+      {
+        "id": "A2",
+        "name": "Act II — Escalation",
+        "beats": {
+          "inciting": "",
+          "complication": "",
+          "turn": {"type": "revelation", "what": ""},
+          "dilemma": {"type": "competing-goods", "q": ""},
+          "climax": "",
+          "resolution": ""
+        }
+      },
+      {
+        "id": "A3",
+        "name": "Act III — Resolution",
+        "beats": {
+          "inciting": "",
+          "complication": "",
+          "turn": {"type": "revelation", "what": ""},
+          "dilemma": {"type": "hard-choice", "q": ""},
+          "climax": "",
+          "resolution": ""
+        }
+      }
+    ],
+    "genre_milestones": [],
+    "clues": [],
+    "scenes": [],
+    "chapters": []
+  }
+}

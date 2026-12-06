@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_genre_pack": "cozy-mystery",
+  "style_packs": ["universal", "en-us", "plain-spoken"]
+}

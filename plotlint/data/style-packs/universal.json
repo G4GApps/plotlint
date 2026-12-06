@@ -1,0 +1,81 @@
+{
+  "name": "universal",
+  "description": "Universal prose craft and de-AI manuscript rules.",
+  "watch_words": [
+    "gingerly",
+    "warmth",
+    "practically",
+    "carefully",
+    "quietly",
+    "suddenly",
+    "simply",
+    "gleaming",
+    "weathered",
+    "worn"
+  ],
+  "watch_words_default_max": 5,
+  "stop_ngram_words": [
+    "i", "the", "a", "an", "and", "but", "of", "in", "on",
+    "at", "to", "it", "was", "were", "had", "she", "he", "they"
+  ],
+  "kill_list": [
+    {"pattern": "breath (?:\\w+ )?(?:she|he|they) didn'?t (?:know|realize) (?:she|he|they) (?:was|were) holding", "note": "cliche holding-breath tell"},
+    {"pattern": "released a breath", "note": "cliche breath release"},
+    {"pattern": "let out a (?:breath|sigh) (?:she|he|they)", "note": "cliche breath/sigh release"},
+    {"pattern": "knuckles? (?:whiten|white-knuckl|went white)", "note": "cliche white-knuckle tell"},
+    {"pattern": "something in (?:her|his|their) chest (?:loosen|tighten|unclench)", "note": "cliche chest tension"},
+    {"pattern": "shiver (?:ran|went|crawled) (?:down|up)", "note": "cliche shiver tell"},
+    {"pattern": "little did (?:she|he|they|anyone) know", "note": "omniscient spoiler intrusion"},
+    {"pattern": "if looks could kill", "note": "cliche idiom"},
+    {"pattern": "the silence stretched", "note": "filler beat"},
+    {"pattern": "\\bpalpable\\b", "note": "abstract atmosphere filler"},
+    {"pattern": "\\ba beat passed\\b", "note": "filler beat"},
+    {"pattern": "heart (?:hammer|pound)(?:ed|ing) in (?:her|his|their) (?:chest|ears|throat)", "note": "cliche heart-hammering tell"},
+    {"pattern": "\\bpaid not to\\b", "note": "double-negative filler"},
+    {"pattern": "(?:as though|as if|like) (?:she|he|it|they|I) (?:were|was) (?:weather|furniture|wallpaper)", "note": "overused person-as-furniture analogy"},
+    {"pattern": "the way (?:a|an|the) \\w+ takes weather", "note": "overused weather analogy"},
+    {"pattern": "\\bnot un\\w+ly\\b", "note": "double-negative adverb"},
+    {"pattern": "\\bI have said(?: that)?\\b|\\bas I (?:have )?said\\b|\\blike I said\\b", "note": "narrator announcing own repetition"}
+  ],
+  "unearned_adj": "\\b(?:pretty|charming|quaint|lovely|picturesque|idyllic|delightful|adorable)\\b",
+  "self_announce": [
+    "before (?:you|I|she|he|they) (?:would )?ha(?:ve|d) (?:any |a )?reason to",
+    "\\b(?:I|she|he) would (?:come to )?(?:remember|understand|regret|learn) (?:it|this|that)\\b",
+    "(?:have|had) regretted (?:it|the|that|this)\\w* (?:ever )?since",
+    "\\bnobody ever tells you which\\b"
+  ],
+  "mirror_pair": [
+    "(?:don'?t|doesn'?t|never|not)\\s+(\\w+)\\s+for\\s+\\w+[^.!?]{0,20}[.!?]\\s*[”\"']?\\s*(?:They|She|He|It|We)\\s+\\1"
+  ],
+  "comma_tail": [
+    ",\\s+(?:a|an)\\s+\\w+(?:\\s+\\w+){0,3}\\s+(?:carried|learned|born|earned|staged|built|inherited|acquired)\\b[^.!?]*[.!?]",
+    ",\\s+(?:\\w+\\s+)?(?:years|decades)\\s+of\\s+[^.!?]+[.!?]"
+  ],
+  "reveal_cadence": [
+    "\\bwasn'?t just [^.!?]{1,60}?[,;—-]+\\s*(?:it|she|he|this|that) was\\b",
+    "\\bnot just [^.!?]{1,40}?,? but\\b",
+    "\\bmore than (?:a |an |just )?[^.!?]{1,40}?\\s*[—-]+\\s*it was\\b"
+  ],
+  "emotion_naming": [
+    "\\bfelt a (?:pang|wave|surge|flicker|rush|stab|knot|flutter|twinge|jolt) of\\b",
+    "\\b(?:I|she|he) felt (?:anxious|nervous|uneasy|sad|angry|guilty|relieved|afraid|scared|a chill|dread|fear|unease|relief|guilt)\\b",
+    "\\b(?:seemed|looked|appeared) (?:nervous|anxious|uneasy|guilty|worried)\\b"
+  ],
+  "adverb_tag": "\\b(?:said|asked|replied|answered|muttered|whispered|called)\\s+\\w+ly\\b",
+  "ornamental_tags": "\\b(?:quipped|opined|interjected|exclaimed|chuckled|breathed|intoned|queried|retorted|chortled|snarked|husked)\\b",
+  "limited_tags": ["muttered", "whispered", "called"],
+  "limited_tag_max": 2,
+  "sensory_triad": "\\b(?:smell|scent|aroma|air|taste)\\w*\\s+of\\s+[^,.;!?]{2,40},\\s*[^,.;!?]{2,40},?\\s+and\\s+[^,.;!?]{2,40}",
+  "generic_triad": "(?:^|[.!?]\\s+)[A-Z][^.!?]*?\\b\\w+ed\\b[^.!?]*?,\\s*[^,.;!?]{3,40},\\s*and\\s+[^.!?]{3,40}[.!?]",
+  "em_dash_max_per_chapter": 2,
+  "epigram_max_ratio": 0.125,
+  "epigram_words": 7,
+  "ngram_n": 3,
+  "ngram_max": 3,
+  "splice_max_per_10k": 3.0,
+  "run_on": {
+    "words": 75,
+    "ands": 6,
+    "commas": 8
+  }
+}

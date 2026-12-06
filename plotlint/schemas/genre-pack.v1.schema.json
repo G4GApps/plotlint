@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plotlint.com/schemas/genre-pack.v1.schema.json",
+  "title": "PlotLint Genre Pack v1",
+  "description": "Machine-readable genre configuration consumed by Story Plan linter and book scaffolder.",
+  "type": "object",
+  "required": [
+    "slug",
+    "name",
+    "antagonist_label",
+    "antagonist_gate",
+    "clock_required",
+    "clue_kinds",
+    "deaths_expected",
+    "internal_arc_end",
+    "plan_skeleton"
+  ],
+  "properties": {
+    "slug": {"type": "string"},
+    "name": {"type": "string"},
+    "antagonist_label": {"type": "string"},
+    "antagonist_gate": {"type": "boolean"},
+    "antagonist_on_page_by_pct_default": {"type": "number", "minimum": 0, "maximum": 1},
+    "antagonist_on_page_by_default": {"type": "integer", "minimum": 1},
+    "antagonist_rule": {"type": "string"},
+    "clock_required": {"type": "boolean"},
+    "clue_kinds": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "deaths_expected": {"type": "string", "enum": ["offpage", "none", "onpage-allowed"]},
+    "internal_arc_end": {"type": ["string", "null"], "enum": ["+", "-", "++", "--", null]},
+    "threads_gate": {"type": "string", "enum": ["full", "minimal", "off"]},
+    "braid_min_chapter_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+    "numbered_registry": {"type": "boolean"},
+    "plan_skeleton": {"type": "object"}
+  }
+}

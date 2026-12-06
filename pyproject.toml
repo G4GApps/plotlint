@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plotlint"
+version = "0.1.0"
+description = "Scene-first Story Plan v2 plotting, continuity, prose craft linter, local UI, and publishing toolkit for fiction authors."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "G4GApps"}]
+dependencies = []
+
+[project.urls]
+Homepage = "https://plotlint.com"
+Documentation = "https://plotlint.com/docs"
+Schemas = "https://plotlint.com"
+Repository = "https://github.com/G4GApps/plotlint"
+Issues = "https://github.com/G4GApps/plotlint/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "jsonschema>=4.20"]
+epub-images = ["pillow>=10.0"]
+print = ["reportlab>=4.0", "pillow>=10.0", "pyphen>=0.15", "pypdf>=4.0"]
+audio = ["audiblez>=0.4.9", "kokoro>=0.7", "misaki>=0.7", "chatterbox-tts>=0.1.7"]
+
+[project.scripts]
+plotlint = "plotlint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["plotlint*"]
+
+[tool.setuptools.package-data]
+plotlint = [
+    "schemas/*.json",
+    "data/names/*",
+    "data/genres/*/*",
+    "data/style-packs/*.json",
+    "guides/*.md",
+    "ui/static/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

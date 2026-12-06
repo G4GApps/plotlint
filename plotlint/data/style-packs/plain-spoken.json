@@ -1,0 +1,146 @@
+{
+  "name": "plain-spoken",
+  "description": "Plain-spoken narration pack: flags abstract metaphors, teaser topic sentences, inanimate agency, and referent-less ellipsis.",
+  "ruling_watch": [
+    {
+      "pattern": "\\b(?:told|promised) (?:him|her|them|me|us) (?:tomorrow|today|tonight|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\\b",
+      "note": "bare-time reported speech — clarify tense ('said it would be done Tuesday')"
+    },
+    {
+      "pattern": "\\bgaps?\\b",
+      "note": "gap — use for literal physical gaps only"
+    },
+    {
+      "pattern": "\\barithmetic\\b",
+      "note": "arithmetic — use for actual math only"
+    },
+    {
+      "pattern": "\\barchitectures?\\b",
+      "note": "architecture — literal buildings/structures only"
+    },
+    {
+      "pattern": "\\bshapes?\\b",
+      "note": "shape — physical shape of a concrete object only"
+    },
+    {
+      "pattern": "\\bquiet(?:ly|er|est)?\\b",
+      "note": "quiet/quietly — actual physical sound level only"
+    },
+    {
+      "pattern": "\\bitch(?:es|ed|ing)?\\b",
+      "note": "itch — literal physical itches only; use 'hunch' for intuition"
+    },
+    {
+      "pattern": "\\bnegotiat(?:e|es|ed|ing|ion|ions)\\b",
+      "note": "negotiation — actual agreement between parties only"
+    },
+    {
+      "pattern": "\\bsitting on\\b",
+      "note": "sitting on — literal physical sitting only; state withholding plainly"
+    },
+    {
+      "pattern": "\\b(?:sat|sit|sitting) with\\b",
+      "note": "sat/sit/sitting with — avoid figurative dwelling on a thought; state consideration plainly"
+    },
+    {
+      "pattern": "\\bin the dark\\b",
+      "note": "in the dark — use literal darkness only"
+    },
+    {
+      "pattern": "\\bthe way you\\b",
+      "note": "the way you — avoid generic-you analogies; anchor to concrete observation"
+    },
+    {
+      "pattern": "\\bthe way an?\\b",
+      "note": "the way a/an — avoid filler analogy constructions"
+    },
+    {
+      "pattern": "\\bthe way the\\b",
+      "note": "the way the — use 'as' or state the plain fact"
+    },
+    {
+      "pattern": "\\bthe way I\\b",
+      "note": "the way I — use 'as' or state plainly"
+    },
+    {
+      "pattern": "\\bthe way (?:he|she|it|we|they|his|her|my|your|its|their|our)\\b",
+      "note": "the way [subject] — use 'as' or state plainly"
+    },
+    {
+      "pattern": "\\bI have (?:written|told|set)(?: it| that| this| all this)?(?: down)? already\\b|\\bas I (?:have )?(?:wrote|written|set (?:it|that|this|all this) down)\\b",
+      "note": "self-referential narration — cut narratorial references to telling the story"
+    },
+    {
+      "pattern": "(?<!in the )\\b(?:that|which|it|machine|job|lock|drawer|case|clock|motor|hinge|morning|wood|brass)\\s+(?:would\\s+|did\\s+not\\s+|never\\s+|had\\s+)?want(?:s|ed)?\\b",
+      "note": "inanimate want — objects and mornings do not want; use needs/takes/requires"
+    },
+    {
+      "pattern": "(?<!in the )\\b(?:work|bench|machine|job|lock|drawer|case|clock|motor|hinge|morning|wood|brass)\\s+(?:would\\s+|did\\s+not\\s+|never\\s+|had\\s+)?(?:asks?|asked|asking|expects?|expected|expecting)\\b(?!\\s+after\\b)",
+      "note": "inanimate ask/expect — objects do not ask or expect"
+    },
+    {
+      "pattern": "\\bhand(?:ed|ing)\\b|\\bto hand\\b|\\bhands?\\s+(?:it|them|me|you|him|her|us|over|around)\\b",
+      "note": "hand-as-give — physical hand-overs only; information/news are given or told"
+    },
+    {
+      "pattern": "\\b(?:was|is) the joke\\b|\\bthe joke of (?:it|the)\\b|\\bthe funny (?:part|thing)\\b|\\biron(?:y|ic|ical|ically|ies)\\b|\\b(?:was|is|were) not lost on\\b",
+      "note": "naming the joke — let dry humor stand without labeling it"
+    },
+    {
+      "pattern": "\\b(?:bear|bears|bore|borne)\\s*[.,;!?]",
+      "note": "objectless bear — name what is borne or use hold/carry"
+    },
+    {
+      "pattern": "\\bdo(?:es)? (?:just )?one (?:particular |simple |single )?thing\\b",
+      "note": "teaser topic sentence — name the thing directly"
+    },
+    {
+      "pattern": "\\b(?:say|says|said) (?:just )?one thing[.,:]",
+      "note": "teaser topic sentence — state the point plainly"
+    },
+    {
+      "pattern": "\\bcomes? down to (?:just )?one thing\\b",
+      "note": "teaser topic sentence — state what it comes down to directly"
+    },
+    {
+      "pattern": "\\bbefore (?:I|she|he|we|they) (?:ever )?had a (?:word|name) for\\b",
+      "note": "cataphoric teaser — state facts directly"
+    },
+    {
+      "pattern": "\\bhere is (?:one|what|why|how)\\b",
+      "note": "teaser opener — give the content directly"
+    },
+    {
+      "pattern": "\\bwhat happened next\\b",
+      "note": "teaser delay — state what happened"
+    },
+    {
+      "pattern": "\\bshould have been the end of\\b",
+      "note": "teaser hinge — open on the next concrete event"
+    },
+    {
+      "pattern": "\\bthe start of something\\b",
+      "note": "cataphoric teaser — name the development plainly"
+    },
+    {
+      "pattern": "\\bas (?:it|they|things|matters) (?:stood|stands|stand)\\b",
+      "note": "as it stood/stands — stand is physical posture; use 'as it was' or 'as they were'"
+    }
+  ],
+  "plain_speech": true,
+  "personify_watch": {
+    "subjects": [
+      "wind", "aisle", "day", "morning", "afternoon", "week", "room", "hall",
+      "building", "valley", "town", "news", "word", "chat", "phone", "list",
+      "sheet", "paper", "letter", "machine", "press", "drum", "plate", "tub",
+      "screw", "bar", "window", "door", "key", "lock", "chain", "hair", "board",
+      "ribbon", "light", "heat", "radio", "kettle"
+    ],
+    "verbs": [
+      "get", "gets", "got", "take", "takes", "took", "want", "wants", "wanted",
+      "know", "knows", "knew", "refuse", "refused", "decide", "decided",
+      "tell", "tells", "told", "ask", "asks", "asked", "try", "tries", "tried",
+      "let itself", "come to", "walk", "walks", "walked"
+    ]
+  }
+}

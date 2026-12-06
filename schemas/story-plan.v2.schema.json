@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plotlint.com/schemas/story-plan.v2.schema.json",
+  "title": "PlotLint Story Plan v2",
+  "description": "Scene-first Story Plan schema with Act-level and Scene-level Beat Arc plus Chapter grouping containers.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "brief",
+    "genre_expectations",
+    "antagonist",
+    "acts",
+    "genre_milestones",
+    "clues",
+    "scenes",
+    "chapters"
+  ],
+  "properties": {
+    "schema_version": {"const": 2},
+    "book_id": {"type": "string"},
+    "title": {"type": "string"},
+    "brief": {
+      "type": "object",
+      "required": ["genre", "pov", "protagonist_goals", "core_stakes", "premise_line"],
+      "properties": {
+        "genre": {
+          "type": "object",
+          "required": ["primary_genre", "internal_arc", "timespan", "setting_realism", "prose_style", "narrative_structure"],
+          "properties": {
+            "primary_genre": {"type": "string"},
+            "internal_arc": {"type": "string"},
+            "timespan": {"type": "string"},
+            "setting_realism": {"type": "string"},
+            "prose_style": {"type": "string"},
+            "narrative_structure": {"type": "string"}
+          }
+        },
+        "pov": {"type": "string"},
+        "protagonist_goals": {
+          "type": "object",
+          "required": ["external_goal", "internal_need"],
+          "properties": {
+            "external_goal": {"type": "string"},
+            "internal_need": {"type": "string"}
+          }
+        },
+        "core_stakes": {
+          "type": "object",
+          "required": ["external", "internal"],
+          "properties": {
+            "external": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+            "internal": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "premise_line": {"type": "string"}
+      }
+    },
+    "genre_expectations": {
+      "type": "object",
+      "required": ["external", "internal"],
+      "properties": {
+        "external": {"type": "array", "items": {"type": "string"}},
+        "internal": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "antagonist": {
+      "type": "object",
+      "required": ["name", "token", "role"],
+      "properties": {
+        "name": {"type": "string"},
+        "token": {"type": "string"},
+        "role": {"type": "string"},
+        "on_page_by_scene": {"type": "string", "pattern": "^S[0-9]+$"},
+        "on_page_by_pct": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "deaths_offpage": {"type": "boolean"},
+    "clock": {
+      "type": "object",
+      "properties": {
+        "type": {"type": "string"},
+        "intro_scene": {"type": "string", "pattern": "^S[0-9]+$"},
+        "expires_scene": {"type": "string", "pattern": "^S[0-9]+$"},
+        "anchor": {"type": "string"},
+        "soft_secondary": {"type": "boolean"}
+      }
+    },
+    "personal_stakes": {
+      "type": "object",
+      "properties": {
+        "cost_of_delay_intro_scene": {"type": "string", "pattern": "^S[0-9]+$"}
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {"type": "string"},
+          {"type": "array", "items": {"type": "string", "pattern": "^S[0-9]+$"}}
+        ]
+      }
+    },
+    "acts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/act"}
+    },
+    "genre_milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "axis"],
+        "properties": {
+          "id": {"type": "string"},
+          "axis": {"type": "string", "enum": ["external", "internal"]},
+          "scene_id": {"type": "string", "pattern": "^S[0-9]+$"},
+          "scene_ids": {"type": "array", "items": {"type": "string", "pattern": "^S[0-9]+$"}},
+          "anchor": {"type": "string"},
+          "who": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "clues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "intro_scene", "pays_scene"],
+        "properties": {
+          "id": {"type": "string"},
+          "kind": {"type": "string"},
+          "intro_scene": {"type": "string", "pattern": "^S[0-9]+$"},
+          "pays_scene": {"type": "string", "pattern": "^S[0-9]+$"},
+          "anchor": {"type": "string"},
+          "delivery": {
+            "type": "object",
+            "additionalProperties": {"type": "string"}
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/scene"}
+    },
+    "chapters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/chapter"}
+    }
+  },
+  "$defs": {
+    "beats": {
+      "type": "object",
+      "required": ["inciting", "complication", "turn", "dilemma", "climax", "resolution"],
+      "properties": {
+        "inciting": {"type": "string"},
+        "complication": {"type": "string"},
+        "turn": {
+          "type": "object",
+          "required": ["type", "what"],
+          "properties": {
+            "type": {"type": "string", "enum": ["action", "revelation"]},
+            "what": {"type": "string"}
+          }
+        },
+        "dilemma": {
+          "type": "object",
+          "required": ["type", "q"],
+          "properties": {
+            "type": {"type": "string", "enum": ["hard-choice", "competing-goods"]},
+            "q": {"type": "string"}
+          }
+        },
+        "climax": {"type": "string"},
+        "resolution": {"type": "string"}
+      }
+    },
+    "act": {
+      "type": "object",
+      "required": ["id", "name", "beats"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "scenes_range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "string", "pattern": "^S[0-9]+$"}
+        },
+        "beats": {"$ref": "#/$defs/beats"}
+      }
+    },
+    "scene": {
+      "type": "object",
+      "required": ["id", "slug", "title", "act", "pov", "location", "day", "avatars", "event", "ext", "int"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^S[0-9]+$"},
+        "slug": {"type": "string"},
+        "title": {"type": "string"},
+        "act": {"type": "string"},
+        "pov": {"type": "string"},
+        "location": {"type": "string"},
+        "day": {"type": "string"},
+        "timespan": {"type": "string"},
+        "duration": {"type": "string"},
+        "avatars": {"type": "array", "items": {"type": "string"}},
+        "mentioned_only": {"type": "array", "items": {"type": "string"}},
+        "event": {"type": "string"},
+        "ext": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "string", "enum": ["+", "-", "++", "--"]}
+        },
+        "int": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "string", "enum": ["+", "-", "++", "--"]}
+        },
+        "beats": {
+          "anyOf": [
+            {"$ref": "#/$defs/beats"},
+            {"type": "null"}
+          ]
+        },
+        "clues_in": {"type": "array", "items": {"type": "string"}},
+        "clues_out": {"type": "array", "items": {"type": "string"}},
+        "threads": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["key"],
+            "properties": {
+              "key": {"type": "string"},
+              "beat": {"type": "string"},
+              "rest": {"type": "string"}
+            }
+          }
+        },
+        "rules": {"type": "array", "items": {"type": "string"}},
+        "status": {"type": "string", "enum": ["planned", "drafted", "locked"]}
+      }
+    },
+    "chapter": {
+      "type": "object",
+      "required": ["number", "scenes"],
+      "properties": {
+        "number": {"type": "integer", "minimum": 1},
+        "title": {"type": "string"},
+        "scenes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "pattern": "^S[0-9]+$"}
+        },
+        "density_waiver": {"type": "string"}
+      }
+    }
+  }
+}

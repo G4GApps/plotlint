@@ -1,0 +1,107 @@
+{
+  "slug": "cozy-mystery",
+  "name": "Cozy Mystery",
+  "antagonist_label": "killer",
+  "antagonist_gate": true,
+  "antagonist_on_page_by_pct_default": 0.3,
+  "antagonist_on_page_by_default": 5,
+  "antagonist_rule": "on-page early",
+  "clock_required": true,
+  "clue_kinds": ["technical", "human", "herring", "setup"],
+  "deaths_expected": "offpage",
+  "internal_arc_end": "+",
+  "threads_gate": "full",
+  "braid_min_chapter_ratio": 0.65,
+  "numbered_registry": false,
+  "plan_skeleton": {
+    "schema_version": 2,
+    "brief": {
+      "genre": {
+        "primary_genre": "Mystery > Cozy Whodunit",
+        "internal_arc": "Character Arc > Trust Restored",
+        "timespan": "Multi-week",
+        "setting_realism": "Grounded contemporary",
+        "prose_style": "",
+        "narrative_structure": "Three-act"
+      },
+      "pov": "",
+      "protagonist_goals": {
+        "external_goal": "",
+        "internal_need": ""
+      },
+      "core_stakes": {
+        "external": ["Justice", "Injustice", "Corrupt authority"],
+        "internal": ["Community trust", "Isolation", "Suspicion"]
+      },
+      "premise_line": ""
+    },
+    "genre_expectations": {
+      "external": [
+        "focal_artifact",
+        "investigative_red_herrings",
+        "personal_stakes_escalation",
+        "clock",
+        "cozy_setting_checks"
+      ],
+      "internal": [
+        "ally_mirror",
+        "community_friction_subtext",
+        "hidden_loyalties",
+        "point_of_no_return",
+        "mixed_cost_resolution"
+      ]
+    },
+    "antagonist": {
+      "name": "",
+      "token": "",
+      "on_page_by_scene": "S04",
+      "on_page_by_pct": 0.3,
+      "role": "killer"
+    },
+    "deaths_offpage": true,
+    "clock": {},
+    "personal_stakes": {},
+    "acts": [
+      {
+        "id": "A1",
+        "name": "Act I — Setup",
+        "beats": {
+          "inciting": "",
+          "complication": "",
+          "turn": {"type": "action", "what": ""},
+          "dilemma": {"type": "hard-choice", "q": ""},
+          "climax": "",
+          "resolution": ""
+        }
+      },
+      {
+        "id": "A2",
+        "name": "Act II — Escalation",
+        "beats": {
+          "inciting": "",
+          "complication": "",
+          "turn": {"type": "revelation", "what": ""},
+          "dilemma": {"type": "competing-goods", "q": ""},
+          "climax": "",
+          "resolution": ""
+        }
+      },
+      {
+        "id": "A3",
+        "name": "Act III — Resolution",
+        "beats": {
+          "inciting": "",
+          "complication": "",
+          "turn": {"type": "revelation", "what": ""},
+          "dilemma": {"type": "hard-choice", "q": ""},
+          "climax": "",
+          "resolution": ""
+        }
+      }
+    ],
+    "genre_milestones": [],
+    "clues": [],
+    "scenes": [],
+    "chapters": []
+  }
+}

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlotLint Studio</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-mark" aria-hidden="true">PL</div>
+        <div>
+          <h1 class="brand-title">PlotLint Studio</h1>
+          <p id="workspace-path" class="brand-subtitle">Loading workspace…</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="book-picker-label" for="book-select">Book</label>
+        <select id="book-select" class="select-input"></select>
+        <button id="new-book-btn" class="btn btn-secondary" type="button" title="Create a new book in a series">+ New Book</button>
+        <span id="health-badge" class="badge badge-neutral">Checking…</span>
+        <button id="refresh-btn" class="btn btn-secondary" type="button" title="Reload book data">Refresh</button>
+      </div>
+    </header>
+
+    <nav class="tabbar" role="tablist" aria-label="Studio Sections">
+      <button class="tab-btn is-active" data-tab="board" role="tab" aria-selected="true" type="button">Story Plan Board</button>
+      <button class="tab-btn" data-tab="chapters" role="tab" aria-selected="false" type="button">Chapter Grouper</button>
+      <button class="tab-btn" data-tab="editor" role="tab" aria-selected="false" type="button">Scene Editor &amp; Brief</button>
+      <button class="tab-btn" data-tab="diagnostics" role="tab" aria-selected="false" type="button">Diagnostics &amp; Lock Gate</button>
+      <button class="tab-btn" data-tab="setup" role="tab" aria-selected="false" type="button">Book Setup &amp; Canon</button>
+      <button class="tab-btn" data-tab="exports" role="tab" aria-selected="false" type="button">Exports &amp; Handoff</button>
+    </nav>
+
+    <div id="toast-bar" class="toast-bar" role="status" aria-live="polite" hidden></div>
+
+    <!-- Guided Onboarding Wizard (shown when workspace has 0 books) -->
+    <section id="onboarding-wizard" class="onboarding-wrap" hidden>
+      <article class="card onboarding-card">
+        <div class="section-header">
+          <div>
+            <h2>Welcome to PlotLint Studio</h2>
+            <p class="section-meta">Set up your workspace, author profile, series, and first Story Plan v2 book in three quick steps.</p>
+          </div>
+          <div class="wizard-steps-indicator" id="wizard-step-pills">
+            <span class="step-pill is-active" data-step="1">1. Workspace &amp; Author</span>
+            <span class="step-pill" data-step="2">2. Series &amp; Genre</span>
+            <span class="step-pill" data-step="3">3. First Book</span>
+          </div>
+        </div>
+
+        <form id="onboarding-form" class="wizard-form">
+          <div class="wizard-step" data-step="1">
+            <div class="form-grid-2">
+              <label class="field-stack">
+                <span>Workspace Directory</span>
+                <input type="text" id="onb-dir" placeholder="/path/to/my-books" />
+              </label>
+              <label class="field-stack">
+                <span>Author Name</span>
+                <input type="text" id="onb-author" placeholder="e.g. Clara Vance" required />
+              </label>
+            </div>
+          </div>
+
+          <div class="wizard-step" data-step="2" hidden>
+            <div class="form-grid-2">
+              <label class="field-stack">
+                <span>Series Title</span>
+                <input type="text" id="onb-series" placeholder="e.g. Alder Bay Mysteries" required />
+              </label>
+              <label class="field-stack">
+                <span>Genre Pack</span>
+                <select id="onb-pack" class="select-input"></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="wizard-step" data-step="3" hidden>
+            <label class="field-stack">
+              <span>First Book Title</span>
+              <input type="text" id="onb-book" placeholder="e.g. The Brass Lantern" required />
+            </label>
+            <p class="section-meta" style="margin-top:0.4rem">You can leave this blank to initialize just the workspace and series, or enter a title to scaffold Book 1 immediately.</p>
+          </div>
+
+          <div class="wizard-actions">
+            <button type="button" id="onb-prev-btn" class="btn btn-secondary" hidden>&larr; Back</button>
+            <div class="toolbar-actions" style="margin-left:auto">
+              <button type="button" id="onb-next-btn" class="btn btn-primary">Next Step &rarr;</button>
+              <button type="submit" id="onb-submit-btn" class="btn btn-primary" hidden>Create Workspace &amp; Book</button>
+            </div>
+          </div>
+        </form>
+      </article>
+    </section>
+
+    <main id="studio-main" class="main-content">
+      <!-- 1. STORY PLAN BOARD -->
+      <section id="tab-board" class="tab-panel is-active" role="tabpanel">
+        <div class="board-top-grid">
+          <article class="card brief-card" id="brief-card"></article>
+          <div class="board-side-stack">
+            <article class="card" id="clock-card"></article>
+            <article class="card" id="antagonist-card"></article>
+          </div>
+        </div>
+
+        <section class="section-block">
+          <div class="section-header">
+            <h2>Stakes Tension Arc</h2>
+            <span class="section-meta">External (teal) &amp; Internal (amber) stakes shifts across scenes — click any node to edit scene</span>
+          </div>
+          <div class="card tension-card" id="tension-arc-card"></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-header">
+            <h2>Thread-Braid Matrix</h2>
+            <span id="thread-matrix-meta" class="section-meta">Subplot thread presence across scenes and chapters</span>
+          </div>
+          <div class="card table-wrap" id="thread-braid-matrix"></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-header">
+            <h2>Clues &amp; Genre Milestones</h2>
+            <span class="section-meta">Manage clue plants/payoffs and genre milestones directly in <code>story-plan.json</code></span>
+          </div>
+          <div class="board-two-col">
+            <article class="card" id="clues-editor-card"></article>
+            <article class="card" id="milestones-editor-card"></article>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-header">
+            <h2>Act Scene Beat Arc</h2>
+            <span class="section-meta">Inline edit any act and save directly to <code>story-plan.json</code></span>
+          </div>
+          <div id="acts-container" class="acts-grid"></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-header">
+            <h2>Scene Matrix</h2>
+            <span id="scene-matrix-meta" class="section-meta"></span>
+          </div>
+          <div class="card table-wrap">
+            <table class="data-table" id="scene-matrix-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Act</th>
+                  <th>Ch</th>
+                  <th>Ext Shift</th>
+                  <th>Int Shift</th>
+                  <th>Clue Flow</th>
+                  <th>Threads</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="scene-matrix-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-header">
+            <h2>Story Plan Structural Lint (<code>PL-*</code>)</h2>
+            <span id="lint-summary-meta" class="section-meta"></span>
+          </div>
+          <div class="card" id="lint-report-card"></div>
+        </section>
+      </section>
+
+      <!-- 2. CHAPTER GROUPER -->
+      <section id="tab-chapters" class="tab-panel" role="tabpanel" hidden>
+        <div class="section-header toolbar-header">
+          <div>
+            <h2>Chapter Grouper &amp; Braid Density</h2>
+            <p class="section-meta" id="braid-summary-line">Drag scenes between chapters or use quick move arrows.</p>
+          </div>
+          <div class="toolbar-actions">
+            <button id="add-chapter-btn" class="btn btn-secondary" type="button">+ New Chapter</button>
+            <button id="save-chapters-btn" class="btn btn-primary" type="button">Save Chapter Order</button>
+          </div>
+        </div>
+
+        <div id="chapters-lint-banner"></div>
+        <div id="chapters-board" class="chapters-grid"></div>
+      </section>
+
+      <!-- 3. SCENE EDITOR & BRIEF -->
+      <section id="tab-editor" class="tab-panel" role="tabpanel" hidden>
+        <div id="editor-layout" class="editor-layout">
+          <aside class="editor-sidebar card">
+            <div class="sidebar-header">
+              <h3>Scenes</h3>
+              <button id="toggle-new-scene-btn" class="btn btn-small btn-secondary" type="button">+ New Scene</button>
+            </div>
+
+            <form id="new-scene-form" class="new-scene-form" hidden>
+              <label>
+                Title
+                <input type="text" id="new-scene-title" placeholder="e.g. Harbor Bell" required />
+              </label>
+              <div class="form-row-2">
+                <label>
+                  Act
+                  <select id="new-scene-act"></select>
+                </label>
+                <label>
+                  Chapter
+                  <input type="number" id="new-scene-chapter" min="1" placeholder="Auto" />
+                </label>
+              </div>
+              <label>
+                POV
+                <input type="text" id="new-scene-pov" placeholder="Default book POV" />
+              </label>
+              <div class="form-actions">
+                <button class="btn btn-small btn-primary" type="submit">Create</button>
+                <button class="btn btn-small btn-ghost" id="cancel-new-scene-btn" type="button">Cancel</button>
+              </div>
+            </form>
+
+            <ul id="scene-selector-list" class="scene-list"></ul>
+          </aside>
+
+          <div class="editor-main card">
+            <div class="editor-toolbar">
+              <div>
+                <h2 id="editor-scene-heading">Select a scene</h2>
+                <div class="editor-subline">
+                  <span id="editor-filename" class="mono-pill"></span>
+                  <span id="editor-scene-status" class="badge badge-neutral"></span>
+                  <span id="editor-word-count" class="badge badge-neutral">0 words</span>
+                  <span id="editor-dirty-pill" class="badge badge-warn" hidden>Unsaved</span>
+                </div>
+              </div>
+              <div class="toolbar-actions">
+                <label class="checkbox-inline" title="Automatically save prose after a brief pause">
+                  <input type="checkbox" id="autosave-toggle" />
+                  Auto-save
+                </label>
+                <button id="preview-toggle-btn" class="btn btn-secondary btn-small" type="button">Preview</button>
+                <button id="focus-mode-btn" class="btn btn-secondary btn-small" type="button">Focus Mode</button>
+                <button id="save-scene-btn" class="btn btn-primary" type="button" title="Save scene markdown (Cmd/Ctrl+S)">Save Scene</button>
+              </div>
+            </div>
+            <textarea id="scene-markdown-editor" class="manuscript-textarea" spellcheck="true" placeholder="Draft scene prose in Markdown…"></textarea>
+            <article id="scene-markdown-preview" class="manuscript-preview" hidden></article>
+          </div>
+
+          <aside class="editor-drawer">
+            <div class="card drawer-panel">
+              <div class="drawer-tabs">
+                <button class="drawer-tab-btn is-active" data-drawer="brief" type="button">Structural Brief</button>
+                <button class="drawer-tab-btn" data-drawer="meta" type="button">Scene Meta</button>
+                <button class="drawer-tab-btn" data-drawer="issues" type="button">
+                  Craft &amp; Regression <span id="editor-issues-count" class="count-pill">0</span>
+                </button>
+              </div>
+              <div id="drawer-brief" class="drawer-body is-active"></div>
+              <div id="drawer-meta" class="drawer-body" hidden></div>
+              <div id="drawer-issues" class="drawer-body" hidden></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 4. DIAGNOSTICS & LOCK GATE -->
+      <section id="tab-diagnostics" class="tab-panel" role="tabpanel" hidden>
+        <div class="section-header toolbar-header">
+          <div>
+            <h2>Book Diagnostics &amp; Scene Lock Gate</h2>
+            <p class="section-meta">Structural regression, timeline chronology, verbatim bleed, word heat, pacing ceilings, object sweep, and promise scan.</p>
+          </div>
+          <div class="toolbar-actions">
+            <button id="run-diagnostics-btn" class="btn btn-secondary" type="button">Run All Diagnostics</button>
+          </div>
+        </div>
+
+        <article class="card lock-gate-card">
+          <div class="lock-gate-row">
+            <div>
+              <h3>Scene Lock Gate</h3>
+              <p class="section-meta">Verifies Story Plan lint, scene regression, timeline, and prose scrub before copying to <code>manuscript/</code>.</p>
+            </div>
+            <div class="lock-gate-controls">
+              <select id="lock-scene-select" class="select-input"></select>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="lock-force-check" />
+                Force lock
+              </label>
+              <button id="lock-scene-btn" class="btn btn-primary" type="button">Lock Scene</button>
+            </div>
+          </div>
+          <div id="lock-result-box" class="lock-result-box" hidden></div>
+        </article>
+
+        <div id="diagnostics-summary-strip" class="diag-strip"></div>
+        <div id="diagnostics-panels" class="diag-panels"></div>
+      </section>
+
+      <!-- 5. BOOK SETUP & CANON -->
+      <section id="tab-setup" class="tab-panel" role="tabpanel" hidden>
+        <div class="section-header toolbar-header">
+          <div>
+            <h2>Book Setup, Canon &amp; Prose Rules</h2>
+            <p class="section-meta">Configure <code>book.json</code>, cover art, cast roster, embargoes, name collisions, and style packs without hand-editing JSON.</p>
+          </div>
+        </div>
+
+        <div class="setup-grid">
+          <article class="card" id="book-meta-card"></article>
+          <article class="card" id="name-tools-card"></article>
+          <article class="card setup-span-2" id="canon-editor-card"></article>
+          <article class="card setup-span-2" id="scrub-config-card"></article>
+        </div>
+      </section>
+
+      <!-- 6. EXPORTS & HANDOFF -->
+      <section id="tab-exports" class="tab-panel" role="tabpanel" hidden>
+        <div class="section-header">
+          <div>
+            <h2>Exports &amp; Handoff</h2>
+            <p class="section-meta">Build distributable deliverables directly into the book's <code>exports/</code> folder or sync to PlotLint Press.</p>
+          </div>
+        </div>
+
+        <div class="exports-grid">
+          <article class="card export-card">
+            <div>
+              <h3>EPUB 3.0 Ebook</h3>
+              <p>Validated EPUB 3 package with spine, NCX/NAV TOC, smart typography, and chapter breaks.</p>
+            </div>
+            <button class="btn btn-primary export-trigger" data-kind="epub" type="button">Generate EPUB 3</button>
+          </article>
+
+          <article class="card export-card">
+            <div>
+              <h3>Word Manuscript (.docx)</h3>
+              <p>Standard manuscript format OOXML Word document with title page, double-spaced serif body, and scene breaks.</p>
+            </div>
+            <button class="btn btn-primary export-trigger" data-kind="docx" type="button">Generate Word (.docx)</button>
+          </article>
+
+          <article class="card export-card">
+            <div>
+              <h3>Plain Text Manuscript</h3>
+              <p>Clean formatted <code>.txt</code> manuscript with spelled-out chapter headings and scene separators.</p>
+            </div>
+            <button class="btn btn-primary export-trigger" data-kind="txt" type="button">Generate Plain Text</button>
+          </article>
+
+          <article class="card export-card">
+            <div>
+              <h3>Author Bundle (v1)</h3>
+              <p>Schema-aligned <code>author-bundle/v1</code> JSON manifest with spoiler guards and packaged artifacts.</p>
+            </div>
+            <button class="btn btn-primary export-trigger" data-kind="bundle" type="button">Export author-bundle/v1</button>
+          </article>
+
+          <article class="card export-card">
+            <div>
+              <h3>Sync to PlotLint Press</h3>
+              <p>Export a full bundle and import/verify it directly into your local PlotLint Press site directory.</p>
+              <label class="field-stack" style="margin-top:0.65rem">
+                <span>Press Site Directory</span>
+                <input type="text" id="press-site-dir-input" placeholder="/path/to/my-author-press" />
+              </label>
+            </div>
+            <div class="toolbar-actions">
+              <button id="save-press-dir-btn" class="btn btn-secondary btn-small" type="button">Save Dir</button>
+              <button id="press-sync-btn" class="btn btn-primary" type="button">Sync to PlotLint Press</button>
+            </div>
+          </article>
+        </div>
+
+        <div id="export-results" class="export-results"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- + New Book Modal -->
+  <div id="new-book-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog card" role="dialog" aria-modal="true" aria-labelledby="new-book-modal-title">
+      <div class="section-header">
+        <h3 id="new-book-modal-title">Create New Book</h3>
+        <button id="close-new-book-modal" class="btn btn-ghost btn-small" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="new-book-form" class="plan-form">
+        <div class="plan-field">
+          <label for="nb-series-slug">Series</label>
+          <select id="nb-series-slug" class="select-input" required></select>
+        </div>
+        <div class="plan-field">
+          <label for="nb-title">Book Title</label>
+          <input type="text" id="nb-title" placeholder="e.g. The Harbor Bell" required />
+        </div>
+        <div class="plan-field">
+          <label for="nb-number">Book Number (optional)</label>
+          <input type="number" id="nb-number" min="1" placeholder="Auto-increment" />
+        </div>
+        <div class="toolbar-actions" style="justify-content:flex-end; margin-top:0.5rem">
+          <button id="cancel-new-book-btn" class="btn btn-secondary" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Create Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

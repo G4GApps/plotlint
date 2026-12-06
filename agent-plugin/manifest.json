@@ -1,0 +1,11 @@
+{
+  "name": "plotlint",
+  "version": "0.1.0",
+  "description": "Agent plugin skills for PlotLint scene-first Story Plan v2 planning, drafting, prose linting, and publishing.",
+  "skills": [
+    "skills/plan-book/SKILL.md",
+    "skills/draft-scene/SKILL.md",
+    "skills/scrub-prose/SKILL.md",
+    "skills/publish-handoff/SKILL.md"
+  ]
+}
